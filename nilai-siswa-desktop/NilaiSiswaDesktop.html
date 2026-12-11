@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nilai &amp; Rapor Siswa (Web Desktop) — Pintarika Perkalian</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#515D8C',
+        'light-on-primary': '#FAF8FF',
+        'light-primary-container': '#BBC7FD',
+        'light-on-primary-container': '#343F6D',
+        'light-secondary': '#914D00',
+        'light-on-secondary': '#FFF7F4',
+        'light-secondary-container': '#FFDCC3',
+        'light-on-secondary-container': '#7E4200',
+        'light-tertiary': '#006B63',
+        'light-on-tertiary': '#E2FFFA',
+        'light-tertiary-container': '#A7FEF3',
+        'light-on-tertiary-container': '#00645D',
+        'light-error': '#A8364B',
+        'light-on-error': '#FFF7F7',
+        'light-error-container': '#F97386',
+        'light-on-error-container': '#6E0523',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#05345C',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#C4DCFF',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D2E4FF',
+        'light-on-surface': '#05345C',
+        'light-surface-variant': '#D2E4FF',
+        'light-on-surface-variant': '#3D618C',
+        'light-outline': '#5A7DA9',
+        'light-outline-variant': '#91B4E4',
+        'light-inverse-surface': '#000F21',
+        'light-inverse-on-surface': '#8E9EB7',
+        'light-inverse-primary': '#BBC7FD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#BCC5EE',
+        'dark-on-primary': '#363E61',
+        'dark-primary-container': '#485174',
+        'dark-on-primary-container': '#DDE2FF',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#643400',
+        'dark-secondary-container': '#5D3000',
+        'dark-on-secondary-container': '#FFAD68',
+        'dark-tertiary': '#E4FFFA',
+        'dark-on-tertiary': '#006B63',
+        'dark-tertiary-container': '#A4FBF0',
+        'dark-on-tertiary-container': '#00625B',
+        'dark-error': '#F97386',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#871C34',
+        'dark-on-error-container': '#FF97A3',
+        'dark-background': '#000F21',
+        'dark-on-background': '#D7E6FF',
+        'dark-surface': '#000F21',
+        'dark-surface-dim': '#000F21',
+        'dark-surface-bright': '#002D53',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#00142A',
+        'dark-surface-container': '#001A34',
+        'dark-surface-container-high': '#00203E',
+        'dark-surface-container-highest': '#002749',
+        'dark-on-surface': '#D7E6FF',
+        'dark-surface-variant': '#002749',
+        'dark-on-surface-variant': '#8AADDC',
+        'dark-outline': '#5477A4',
+        'dark-outline-variant': '#244A73',
+        'dark-inverse-surface': '#F8F9FF',
+        'dark-inverse-on-surface': '#46566C',
+        'dark-inverse-primary': '#555D82',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-metric': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex" data-stitch-vh="min-h-screen===min-h-screen">
+
+    <!-- Sidebar Pintarika (Shell Parity) -->
+    <aside class="hidden lg:flex w-72 shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant/50 p-gutter-lg flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-screen===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../beranda-siswa-desktop/BerandaSiswaDesktop.html" class="flex items-center gap-gutter-sm" title="Ke beranda" aria-label="Pintarika, ke beranda">
+          <img src="../assets/logo.png" alt="Logo" class="w-10 h-10 rounded-md object-contain bg-light-surface-container-lowest p-0.5 border border-light-outline-variant/40">
+          <div>
+            <p class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pintarika</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SD Nusantara 01</p>
+          </div>
+        </a>
+
+        <nav aria-label="Menu Utama Siswa" class="flex flex-col gap-gutter-xs">
+          <a href="../beranda-siswa-desktop/BerandaSiswaDesktop.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Beranda</span>
+          </a>
+          <a href="../capaian-siswa-desktop/CapaianSiswaDesktop.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-lg">Capaian Pembelajaran</span>
+          </a>
+          <a href="../tujuan-siswa-desktop/TujuanSiswaDesktop.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">track_changes</span>
+            <span data-design-text-token="label-lg">Tujuan Pembelajaran</span>
+          </a>
+          <a href="../kuis-siswa-desktop/KuisSiswaDesktop.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-lg">Kuis</span>
+          </a>
+          <a href="../games-siswa-desktop/GamesSiswaDesktop.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sports_esports</span>
+            <span data-design-text-token="label-lg">Games</span>
+          </a>
+          <a href="#nilai" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary-container text-light-on-primary-container font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Nilai</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-light-surface-container-low rounded-lg p-gutter-md flex flex-col gap-gutter-xs border border-light-outline-variant/40">
+        <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Guru Matematika</p>
+        <p class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Ibu Siti Aminah, S.Pd.</p>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">SD Nusantara 01</p>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar (Shell Parity) -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/50 px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Semester Ganjil 2026/2027</p>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Nilai &amp; Rapor Siswa</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono tabular-nums whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span data-design-text-token="label-sm" class="text-label-sm">12 Bintang</span>
+          </span>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant/50">
+            <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-body text-label-lg font-bold">
+              BS
+            </div>
+            <div>
+              <p class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Budi Santoso</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">NISN 0001458291 • SD Nusantara 01</p>
+            </div>
+          </div>
+        
+          <a href="../masuk-desktop/MasukDesktop.html" aria-label="Keluar ke Halaman Masuk" title="Keluar / Ganti Peran" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[40px] rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container font-body text-label-sm whitespace-nowrap transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-sm">Keluar</span>
+          </a>
+      </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1120px] w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Ringkasan Metrik -->
+        <section aria-label="Ringkasan Nilai Siswa" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Rata-rata Kuis</h2>
+              <span class="material-symbols-outlined text-light-secondary text-[22px]" aria-hidden="true">quiz</span>
+            </header>
+            <p class="font-mono text-mono-metric text-light-on-surface tabular-nums" data-design-text-token="mono-metric">88,0</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Rata-rata Games</h2>
+              <span class="material-symbols-outlined text-light-tertiary text-[22px]" aria-hidden="true">sports_esports</span>
+            </header>
+            <p class="font-mono text-mono-metric text-light-on-surface tabular-nums" data-design-text-token="mono-metric">91,3</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Bab Tuntas</h2>
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">verified</span>
+            </header>
+            <p class="font-mono text-mono-metric text-light-on-surface tabular-nums" data-design-text-token="mono-metric">1 / 3 Bab</p>
+          </article>
+        </section>
+
+        <!-- Bilah Tab Nilai + Catatan Wali Kelas -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <!-- Pemilih Bilah Kategori -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div role="tablist" aria-label="Pilih kategori nilai" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant/40">
+                <button type="button" role="tab" aria-selected="true" onclick="switchDesktopTab(&#39;kuis&#39;, this)" class="desktop-tab-btn px-gutter-lg py-gutter-xs min-h-10 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Nilai Kuis &amp; Materi</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" onclick="switchDesktopTab(&#39;games&#39;, this)" class="desktop-tab-btn px-gutter-lg py-gutter-xs min-h-10 rounded-full text-light-on-surface-variant font-body text-label-lg transition-colors duration-state-change hover:text-light-on-surface">
+                  <span data-design-text-token="label-lg">Nilai Games</span>
+                </button>
+              </div>
+
+              <div id="desktop-kuis-filters" class="flex items-center gap-gutter-xs" role="group" aria-label="Filter status bab">
+                <button type="button" onclick="filterDesktopScores(&#39;semua&#39;, this)" class="desktop-filter-pill px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm">Semua</button>
+                <button type="button" onclick="filterDesktopScores(&#39;tuntas&#39;, this)" class="desktop-filter-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">Tuntas</button>
+                <button type="button" onclick="filterDesktopScores(&#39;berjalan&#39;, this)" class="desktop-filter-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm">Berjalan</button>
+              </div>
+            </div>
+
+            <!-- Bilah 1: Tabel Nilai Kuis & Materi -->
+            <div id="desktop-panel-kuis" role="tabpanel" class="w-full overflow-x-auto">
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant/50">
+                    <tr>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Bab &amp; Materi</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Tanggal</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Status</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body text-right">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Nilai</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="desktop-score-tbody" class="divide-y divide-light-outline-variant/30">
+                    <tr data-status="tuntas" class="desktop-score-row hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface">
+                        <p class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Bab 1: Tabel 1–5 (Level 1–50)</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tabel perkalian 1–5</p>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface-variant">
+                        <span data-design-text-token="body-md" class="text-body-md">18 Nov 2026</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">Tuntas</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right text-light-tertiary font-mono tabular-nums">
+                        <span data-design-text-token="mono-metric" class="text-mono-metric">100</span>
+                      </td>
+                    </tr>
+
+                    <tr data-status="berjalan" class="desktop-score-row hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface">
+                        <p class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Bab 2: Tabel 6 &amp; 7 (Level 51–70)</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tabel perkalian 6 &amp; 7</p>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface-variant">
+                        <span data-design-text-token="body-md" class="text-body-md">20 Nov 2026</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">Berjalan</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right text-light-secondary font-mono tabular-nums">
+                        <span data-design-text-token="mono-metric" class="text-mono-metric">76</span>
+                      </td>
+                    </tr>
+
+                    <tr data-status="terkunci" class="desktop-score-row bg-light-surface-container-low/40">
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface-variant">
+                        <p class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Bab 3: Tabel 8, 9, &amp; 10 (Level 71–100)</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tabel perkalian 8, 9, &amp; 10</p>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface-variant">
+                        <span data-design-text-token="body-md" class="text-body-md">—</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">Terkunci</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right text-light-on-surface-variant font-mono tabular-nums">
+                        <span data-design-text-token="mono-metric" class="text-mono-metric">—</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Bilah 2: Tabel Nilai Games -->
+            <div id="desktop-panel-games" role="tabpanel" class="hidden w-full overflow-x-auto">
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant/50">
+                    <tr>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Nama Game</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Tanggal</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Bintang</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body text-right">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Skor</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant/30">
+                    <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface">
+                        <p class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Tebak Cepat 60 Detik</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tabel perkalian 1–5</p>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface-variant">
+                        <span data-design-text-token="body-md" class="text-body-md">19 Nov 2026</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono tabular-nums">
+                          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">+4 Bintang</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right text-light-tertiary font-mono tabular-nums">
+                        <span data-design-text-token="mono-metric" class="text-mono-metric">94</span>
+                      </td>
+                    </tr>
+
+                    <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface">
+                        <p class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Pasangkan Kartu</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tabel perkalian 6 &amp; 7</p>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface-variant">
+                        <span data-design-text-token="body-md" class="text-body-md">20 Nov 2026</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono tabular-nums">
+                          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">+3 Bintang</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right text-light-tertiary font-mono tabular-nums">
+                        <span data-design-text-token="mono-metric" class="text-mono-metric">88</span>
+                      </td>
+                    </tr>
+
+                    <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface">
+                        <p class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Balap Bintang</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tabel perkalian 1–7 (Level 1–70)</p>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-light-on-surface-variant">
+                        <span data-design-text-token="body-md" class="text-body-md">21 Nov 2026</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md">
+                        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono tabular-nums">
+                          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">+5 Bintang</span>
+                        </span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right text-light-tertiary font-mono tabular-nums">
+                        <span data-design-text-token="mono-metric" class="text-mono-metric">92</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Samping: Catatan Guru & Aksi -->
+          <aside aria-label="Catatan dan Target" class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded-full bg-light-tertiary text-light-on-tertiary flex items-center justify-center font-body text-label-sm font-bold shrink-0">SA</span>
+                <div>
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Catatan Wali Kelas</h3>
+                  <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Ibu Siti Aminah, S.Pd.</p>
+                </div>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                “Budi sangat teliti pada tabel perkalian 1–5. Terus berlatih tabel 6 dan 7, terutama strategi memecah bilangan, agar nilai kuis Bab 2 mencapai 80 dan siap naik ke Bab 3!”
+              </p>
+            </article>
+
+            <article class="bg-light-surface-container-low border border-light-outline-variant/40 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Tingkatkan Nilai Bab 2</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+                  Nilai Bab 2 baru 76. Capai minimal 80 untuk membuka Bab 3.
+                </p>
+              </div>
+              <a href="../kuis-siswa-desktop/KuisSiswaDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change hover:opacity-90">
+                <span data-design-text-token="label-lg">Kerjakan Kuis Bab 2</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+          </aside>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function switchDesktopTab(tab, activeBtn) {
+      document.querySelectorAll('.desktop-tab-btn').forEach(function (btn) {
+        btn.setAttribute('aria-selected', 'false');
+        btn.className = 'desktop-tab-btn px-gutter-lg py-gutter-xs min-h-10 rounded-full text-light-on-surface-variant font-body text-label-lg transition-colors duration-state-change hover:text-light-on-surface';
+      });
+      activeBtn.setAttribute('aria-selected', 'true');
+      activeBtn.className = 'desktop-tab-btn px-gutter-lg py-gutter-xs min-h-10 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change';
+
+      var kuisPanel = document.getElementById('desktop-panel-kuis');
+      var gamesPanel = document.getElementById('desktop-panel-games');
+      var kuisFilters = document.getElementById('desktop-kuis-filters');
+
+      if (tab === 'kuis') {
+        kuisPanel.classList.remove('hidden');
+        gamesPanel.classList.add('hidden');
+        kuisFilters.classList.remove('hidden');
+      } else {
+        kuisPanel.classList.add('hidden');
+        gamesPanel.classList.remove('hidden');
+        kuisFilters.classList.add('hidden');
+      }
+    }
+
+    function filterDesktopScores(status, activeBtn) {
+      document.querySelectorAll('.desktop-filter-pill').forEach(function (btn) {
+        btn.className = 'desktop-filter-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-body text-label-sm';
+      });
+      activeBtn.className = 'desktop-filter-pill px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm';
+
+      document.querySelectorAll('#desktop-score-tbody .desktop-score-row').forEach(function (row) {
+        if (status === 'semua' || row.dataset.status === status) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+
+<script>window.PK_PAGE="siswa";window.PK_SNAP=[];</script>
+<script src="../assets/pintarika-store.js"></script></body></html>

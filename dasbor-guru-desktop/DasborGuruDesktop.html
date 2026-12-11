@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasbor Guru: Kelola Materi &amp; Nilai — Pintarika Perkalian</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#515D8C',
+        'light-on-primary': '#FAF8FF',
+        'light-primary-container': '#BBC7FD',
+        'light-on-primary-container': '#343F6D',
+        'light-secondary': '#914D00',
+        'light-on-secondary': '#FFF7F4',
+        'light-secondary-container': '#FFDCC3',
+        'light-on-secondary-container': '#7E4200',
+        'light-tertiary': '#006B63',
+        'light-on-tertiary': '#E2FFFA',
+        'light-tertiary-container': '#A7FEF3',
+        'light-on-tertiary-container': '#00645D',
+        'light-error': '#A8364B',
+        'light-on-error': '#FFF7F7',
+        'light-error-container': '#F97386',
+        'light-on-error-container': '#6E0523',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#05345C',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#C4DCFF',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D2E4FF',
+        'light-on-surface': '#05345C',
+        'light-surface-variant': '#D2E4FF',
+        'light-on-surface-variant': '#3D618C',
+        'light-outline': '#5A7DA9',
+        'light-outline-variant': '#91B4E4',
+        'light-inverse-surface': '#000F21',
+        'light-inverse-on-surface': '#8E9EB7',
+        'light-inverse-primary': '#BBC7FD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#BCC5EE',
+        'dark-on-primary': '#363E61',
+        'dark-primary-container': '#485174',
+        'dark-on-primary-container': '#DDE2FF',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#643400',
+        'dark-secondary-container': '#5D3000',
+        'dark-on-secondary-container': '#FFAD68',
+        'dark-tertiary': '#E4FFFA',
+        'dark-on-tertiary': '#006B63',
+        'dark-tertiary-container': '#A4FBF0',
+        'dark-on-tertiary-container': '#00625B',
+        'dark-error': '#F97386',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#871C34',
+        'dark-on-error-container': '#FF97A3',
+        'dark-background': '#000F21',
+        'dark-on-background': '#D7E6FF',
+        'dark-surface': '#000F21',
+        'dark-surface-dim': '#000F21',
+        'dark-surface-bright': '#002D53',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#00142A',
+        'dark-surface-container': '#001A34',
+        'dark-surface-container-high': '#00203E',
+        'dark-surface-container-highest': '#002749',
+        'dark-on-surface': '#D7E6FF',
+        'dark-surface-variant': '#002749',
+        'dark-on-surface-variant': '#8AADDC',
+        'dark-outline': '#5477A4',
+        'dark-outline-variant': '#244A73',
+        'dark-inverse-surface': '#F8F9FF',
+        'dark-inverse-on-surface': '#46566C',
+        'dark-inverse-primary': '#555D82',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-metric': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex" data-stitch-vh="min-h-screen===min-h-screen">
+
+    <!-- Sidebar Guru -->
+    <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant/50 p-gutter-lg flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-screen===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../dasbor-guru-desktop/DasborGuruDesktop.html" class="flex items-center gap-gutter-sm" title="Ke beranda" aria-label="Pintarika, ke beranda">
+          <img src="../assets/logo.png" alt="Logo" class="w-10 h-10 rounded-md object-contain bg-light-surface-container-lowest p-0.5 border border-light-outline-variant/40">
+          <div>
+            <p class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pintarika</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Panel Guru</p>
+          </div>
+        </a>
+
+        <nav aria-label="Menu Utama Guru" class="flex flex-col gap-gutter-xs">
+          <a href="#beranda-guru" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary-container text-light-on-primary-container font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Beranda Guru</span>
+          </a>
+          <a href="#kelola-materi" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Kelola Materi</span>
+          </a>
+          <a href="../kelola-soal-guru-desktop/KelolaSoalGuruDesktop.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-lg">Kelola Soal</span>
+          </a>
+          <a href="#input-nilai" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grading</span>
+            <span data-design-text-token="label-lg">Rekap Nilai</span>
+          </a>
+          <a href="../data-siswa-guru-desktop/DataSiswaGuruDesktop.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Data Siswa</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-light-surface-container-low rounded-lg p-gutter-md flex flex-col gap-gutter-xs border border-light-outline-variant/40">
+        <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tahun Ajaran</p>
+        <p class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">2026/2027 • Ganjil</p>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">SD Nusantara 01</p>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header id="beranda-guru" class="bg-light-surface-container-lowest border-b border-light-outline-variant/50 px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Manajemen Pembelajaran Perkalian</p>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Kelola Materi &amp; Nilai</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleMateriForm()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Tambah Materi</span>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant/50">
+            <div class="w-10 h-10 rounded-full bg-light-tertiary text-light-on-tertiary flex items-center justify-center font-body text-label-lg font-bold">
+              SA
+            </div>
+            <div>
+              <p class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Ibu Siti Aminah</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Guru Matematika SD</p>
+            </div>
+          </div>
+        
+          <a href="../masuk-desktop/MasukDesktop.html" aria-label="Keluar ke Halaman Masuk" title="Keluar / Ganti Peran" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[40px] rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container font-body text-label-sm whitespace-nowrap transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-sm">Keluar</span>
+          </a>
+      </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1120px] w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Ringkasan Kelas -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Total Siswa</h2>
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">groups</span>
+            </header>
+            <p class="font-mono text-mono-metric text-light-on-surface tabular-nums" data-design-text-token="mono-metric">5 Siswa</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Modul 1–100</h2>
+              <span class="material-symbols-outlined text-light-tertiary text-[22px]" aria-hidden="true">menu_book</span>
+            </header>
+            <p id="total-modul-count" class="font-mono text-mono-metric text-light-on-surface tabular-nums" data-design-text-token="mono-metric">3 Bab</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Rata-rata Nilai</h2>
+              <span class="material-symbols-outlined text-light-secondary text-[22px]" aria-hidden="true">bar_chart</span>
+            </header>
+            <p id="rata-rata-nilai" class="font-mono text-mono-metric text-light-on-surface tabular-nums" data-design-text-token="mono-metric">87,8</p>
+          </article>
+        </section>
+
+        <!-- Kelola Materi Perkalian 1-100 -->
+        <section id="kelola-materi" class="flex flex-col gap-gutter-md scroll-mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Daftar Materi Perkalian 1–100</h2>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="toggleMateriForm()" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Tambah / Ubah Materi</span>
+            </button>
+          </div>
+
+          <!-- Form Tambah / Ubah Materi (Inline) -->
+          <form id="materi-form" onsubmit="saveMateri(event)" class="hidden bg-light-surface-container-low border border-light-outline-variant/60 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 id="materi-form-title" class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Tambah Materi Baru</h3>
+              <button type="button" onclick="toggleMateriForm(false)" class="font-body text-label-sm text-light-on-surface-variant hover:underline">Tutup</button>
+            </div>
+            <input type="hidden" id="materi-edit-index" value="-1">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Judul Materi</span>
+                <input id="materi-judul" type="text" required placeholder="Bab 4: Soal Cerita Perkalian" class="rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md px-gutter-md py-gutter-sm">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Keterangan</span>
+                <input id="materi-ket" type="text" required placeholder="Target siswa semua kelas" class="rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md px-gutter-md py-gutter-sm">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Status</span>
+                <select id="materi-status" class="rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md px-gutter-md py-gutter-sm">
+                  <option value="Aktif">Aktif</option>
+                  <option value="Draf">Draf</option>
+                </select>
+              </label>
+            </div>
+            <div class="flex justify-end gap-gutter-sm">
+              <button type="submit" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-[40px] rounded-full bg-light-primary text-light-on-primary font-body text-label-lg">
+                <span data-design-text-token="label-lg">Simpan Materi</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="materi-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Bab 1: Tabel 1–5 (Level 1–50)</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">4/5 siswa menguasai</p>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm shrink-0">Aktif</span>
+              </header>
+              <footer class="flex items-center justify-end gap-gutter-sm">
+                <button type="button" onclick="editMateri(0)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-lg">Ubah Materi</span>
+                </button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Bab 2: Tabel 6 &amp; 7 (Level 51–70)</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">3/5 siswa menguasai</p>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm shrink-0">Aktif</span>
+              </header>
+              <footer class="flex items-center justify-end gap-gutter-sm">
+                <button type="button" onclick="editMateri(1)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-lg">Ubah Materi</span>
+                </button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Bab 3: Tabel 8, 9, &amp; 10 (Level 71–100)</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">3/5 siswa sedang belajar</p>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm shrink-0">Aktif</span>
+              </header>
+              <footer class="flex items-center justify-end gap-gutter-sm">
+                <button type="button" onclick="editMateri(2)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-lg">Ubah Materi</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Tabel Rekap & Input Nilai Siswa -->
+        <section id="input-nilai" class="flex flex-col gap-gutter-md scroll-mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Rekap Nilai Perkalian Siswa</h2>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Klik Ubah Nilai untuk memperbarui skor siswa</span>
+            </div>
+            <button type="button" onclick="toggleNilaiForm()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-lg whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Tambah Nilai Siswa</span>
+            </button>
+          </div>
+
+          <!-- Form Tambah / Ubah Nilai (Inline) -->
+          <form id="nilai-form" onsubmit="saveNilai(event)" class="hidden bg-light-surface-container-low border border-light-outline-variant/60 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 id="nilai-form-title" class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Tambah Rekap Nilai</h3>
+              <button type="button" onclick="toggleNilaiForm(false)" class="font-body text-label-sm text-light-on-surface-variant hover:underline">Tutup</button>
+            </div>
+            <input type="hidden" id="nilai-edit-index" value="-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nama Siswa</span>
+                <input id="nilai-nama" type="text" required placeholder="Raka Pratama" class="rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md px-gutter-md py-gutter-sm">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Progres (1–100)</span>
+                <input id="nilai-progres" type="text" required placeholder="80 / 100" class="rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md px-gutter-md py-gutter-sm">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nilai Kuis</span>
+                <input id="nilai-skor" type="number" min="0" max="100" required placeholder="90" class="rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md px-gutter-md py-gutter-sm">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Status</span>
+                <select id="nilai-status" class="rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md px-gutter-md py-gutter-sm">
+                  <option value="Tuntas">Tuntas</option>
+                  <option value="Berjalan">Berjalan</option>
+                  <option value="Bimbingan">Bimbingan</option>
+                </select>
+              </label>
+            </div>
+            <div class="flex justify-end gap-gutter-sm">
+              <button type="submit" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-[40px] rounded-full bg-light-primary text-light-on-primary font-body text-label-lg">
+                <span data-design-text-token="label-lg">Simpan Nilai</span>
+              </button>
+            </div>
+          </form>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant/50">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Nama Siswa</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Progres 1–100</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Status</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body text-right">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Nilai Kuis</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-body text-right">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Aksi</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="nilai-tbody" class="divide-y divide-light-outline-variant/30">
+                <tr class="hover:bg-light-surface-container-low/50">
+                  <td class="px-gutter-md py-gutter-sm text-light-on-surface">
+                    <span data-design-text-token="body-md" class="text-body-md">Aisyah Putri</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-mono tabular-nums">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm">82 / 100</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm">Tuntas</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-right text-light-on-surface font-mono tabular-nums">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm">94</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-right">
+                    <button type="button" onclick="editNilai(0)" class="font-body text-label-lg text-light-on-primary-container hover:underline whitespace-nowrap" data-design-text-token="label-lg">Ubah Nilai</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low/50">
+                  <td class="px-gutter-md py-gutter-sm text-light-on-surface">
+                    <span data-design-text-token="body-md" class="text-body-md">Budi Santoso</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-mono tabular-nums">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm">65 / 100</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">Berjalan</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-right text-light-on-surface font-mono tabular-nums">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm">88</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-right">
+                    <button type="button" onclick="editNilai(1)" class="font-body text-label-lg text-light-on-primary-container hover:underline whitespace-nowrap" data-design-text-token="label-lg">Ubah Nilai</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low/50">
+                  <td class="px-gutter-md py-gutter-sm text-light-on-surface">
+                    <span data-design-text-token="body-md" class="text-body-md">Dimas Pratama</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-mono tabular-nums">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm">42 / 100</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">Bimbingan</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-right text-light-on-surface font-mono tabular-nums">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm">72</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-right">
+                    <button type="button" onclick="editNilai(2)" class="font-body text-label-lg text-light-on-primary-container hover:underline whitespace-nowrap" data-design-text-token="label-lg">Ubah Nilai</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low/50">
+                  <td class="px-gutter-md py-gutter-sm text-light-on-surface">
+                    <span data-design-text-token="body-md" class="text-body-md">Nadia Kusuma</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-mono tabular-nums">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm">78 / 100</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">Berjalan</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-right text-light-on-surface font-mono tabular-nums">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm">90</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-right">
+                    <button type="button" onclick="editNilai(3)" class="font-body text-label-lg text-light-on-primary-container hover:underline whitespace-nowrap" data-design-text-token="label-lg">Ubah Nilai</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low/50">
+                  <td class="px-gutter-md py-gutter-sm text-light-on-surface">
+                    <span data-design-text-token="body-md" class="text-body-md">Fajar Nugroho</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-mono tabular-nums">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm">96 / 100</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm">Tuntas</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-right text-light-on-surface font-mono tabular-nums">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm">95</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm text-right">
+                    <button type="button" onclick="editNilai(4)" class="font-body text-label-lg text-light-on-primary-container hover:underline whitespace-nowrap" data-design-text-token="label-lg">Ubah Nilai</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleMateriForm(forceOpen) {
+      const form = document.getElementById('materi-form');
+      const isHidden = form.classList.contains('hidden');
+      const show = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+      form.classList.toggle('hidden', !show);
+      if (show && document.getElementById('materi-edit-index').value === '-1') {
+        document.getElementById('materi-form-title').textContent = 'Tambah Materi Baru';
+        document.getElementById('materi-judul').value = '';
+        document.getElementById('materi-ket').value = '';
+        document.getElementById('materi-status').value = 'Aktif';
+      }
+      if (!show) document.getElementById('materi-edit-index').value = '-1';
+    }
+
+    function editMateri(index) {
+      const cards = document.querySelectorAll('#materi-grid article');
+      const card = cards[index];
+      if (!card) return;
+      document.getElementById('materi-edit-index').value = String(index);
+      document.getElementById('materi-form-title').textContent = 'Ubah Materi';
+      document.getElementById('materi-judul').value = card.querySelector('h3').textContent.trim();
+      document.getElementById('materi-ket').value = card.querySelector('p').textContent.trim();
+      document.getElementById('materi-status').value = card.querySelector('span[data-component-type="badge"]').textContent.trim();
+      toggleMateriForm(true);
+    }
+
+    function saveMateri(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('materi-edit-index').value, 10);
+      const judul = document.getElementById('materi-judul').value.trim();
+      const ket = document.getElementById('materi-ket').value.trim();
+      const status = document.getElementById('materi-status').value;
+      const badgeClass = status === 'Aktif'
+        ? 'bg-light-tertiary-container text-light-on-tertiary-container'
+        : 'bg-light-secondary-container text-light-on-secondary-container';
+      const grid = document.getElementById('materi-grid');
+      if (idx >= 0 && grid.children[idx]) {
+        const card = grid.children[idx];
+        card.querySelector('h3').textContent = judul;
+        card.querySelector('p').textContent = ket;
+        const badge = card.querySelector('span[data-component-type="badge"]');
+        badge.textContent = status;
+        badge.className = `px-gutter-sm py-gutter-xs rounded-full text-label-sm shrink-0 ${badgeClass}`;
+      } else {
+        const newIdx = grid.children.length;
+        const article = document.createElement('article');
+        article.className = 'h-full bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md';
+        article.innerHTML = `<header class="flex items-start justify-between gap-gutter-sm"><div><h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">${judul}</h3><p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">${ket}</p></div><span data-component-type="badge" class="px-gutter-sm py-gutter-xs rounded-full text-label-sm shrink-0 ${badgeClass}">${status}</span></header><footer class="flex items-center justify-end gap-gutter-sm"><button type="button" onclick="editMateri(${newIdx})" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low whitespace-nowrap"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span><span data-design-text-token="label-lg">Ubah Materi</span></button></footer>`;
+        grid.appendChild(article);
+        document.getElementById('total-modul-count').textContent = `${grid.children.length} Bab`;
+      }
+      toggleMateriForm(false);
+    }
+
+    function toggleNilaiForm(forceOpen) {
+      const form = document.getElementById('nilai-form');
+      const isHidden = form.classList.contains('hidden');
+      const show = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+      form.classList.toggle('hidden', !show);
+      if (show && document.getElementById('nilai-edit-index').value === '-1') {
+        document.getElementById('nilai-form-title').textContent = 'Tambah Rekap Nilai';
+        document.getElementById('nilai-nama').value = '';
+        document.getElementById('nilai-progres').value = '';
+        document.getElementById('nilai-skor').value = '';
+        document.getElementById('nilai-status').value = 'Tuntas';
+      }
+      if (!show) document.getElementById('nilai-edit-index').value = '-1';
+    }
+
+    function editNilai(index) {
+      const rows = document.querySelectorAll('#nilai-tbody tr');
+      const row = rows[index];
+      if (!row) return;
+      const cells = row.querySelectorAll('td');
+      document.getElementById('nilai-edit-index').value = String(index);
+      document.getElementById('nilai-form-title').textContent = 'Ubah Nilai Siswa';
+      document.getElementById('nilai-nama').value = cells[0].textContent.trim();
+      document.getElementById('nilai-progres').value = cells[1].textContent.trim();
+      document.getElementById('nilai-status').value = cells[2].textContent.trim();
+      document.getElementById('nilai-skor').value = cells[3].textContent.trim();
+      toggleNilaiForm(true);
+    }
+
+    function saveNilai(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('nilai-edit-index').value, 10);
+      const nama = document.getElementById('nilai-nama').value.trim();
+      const progres = document.getElementById('nilai-progres').value.trim();
+      const skor = parseInt(document.getElementById('nilai-skor').value, 10);
+      const status = document.getElementById('nilai-status').value;
+      const badgeClass = status === 'Tuntas'
+        ? 'bg-light-tertiary-container text-light-on-tertiary-container'
+        : 'bg-light-secondary-container text-light-on-secondary-container';
+      const tbody = document.getElementById('nilai-tbody');
+      if (idx >= 0 && tbody.children[idx]) {
+        const cells = tbody.children[idx].querySelectorAll('td');
+        cells[0].querySelector('span').textContent = nama;
+        cells[1].querySelector('span').textContent = progres;
+        const badge = cells[2].querySelector('span');
+        badge.textContent = status;
+        badge.className = `inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full text-label-sm ${badgeClass}`;
+        cells[3].querySelector('span').textContent = String(skor);
+      } else {
+        const newIdx = tbody.children.length;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-light-surface-container-low/50';
+        tr.innerHTML = `<td class="px-gutter-md py-gutter-sm text-light-on-surface"><span data-design-text-token="body-md" class="text-body-md">${nama}</span></td><td class="px-gutter-md py-gutter-sm text-light-on-surface-variant font-mono tabular-nums"><span data-design-text-token="mono-sm" class="text-mono-sm">${progres}</span></td><td class="px-gutter-md py-gutter-sm"><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full text-label-sm ${badgeClass}">${status}</span></td><td class="px-gutter-md py-gutter-sm text-right text-light-on-surface font-mono tabular-nums"><span data-design-text-token="mono-sm" class="text-mono-sm">${skor}</span></td><td class="px-gutter-md py-gutter-sm text-right"><button type="button" onclick="editNilai(${newIdx})" class="font-body text-label-lg text-light-on-primary-container hover:underline whitespace-nowrap" data-design-text-token="label-lg">Ubah Nilai</button></td>`;
+        tbody.appendChild(tr);
+      }
+      const allScores = Array.from(tbody.querySelectorAll('tr')).map(r => parseInt(r.querySelectorAll('td')[3].textContent.trim(), 10));
+      const avg = (allScores.reduce((a, b) => a + b, 0) / allScores.length).toFixed(1).replace('.', ',');
+      document.getElementById('rata-rata-nilai').textContent = avg;
+      toggleNilaiForm(false);
+    }
+  </script>
+
+
+<script>window.PK_PAGE="guru";window.PK_SNAP=["#materi-grid", "#total-modul-count", "#nilai-tbody", "#rata-rata-nilai"];</script>
+<script src="../assets/pintarika-store.js"></script></body></html>
